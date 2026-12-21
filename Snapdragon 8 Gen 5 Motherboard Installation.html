@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Snapdragon 8 Gen 5 Motherboard Installation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: #000000;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      touch-action: manipulation;
+    }
+
+    /* Pure black fullscreen stage */
+    #stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      background: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Warm ambient light bounce during impact, welding & climax */
+    #ambientFlash {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(255, 224, 150, 0.4) 0%, rgba(255, 140, 40, 0.14) 32%, rgba(0, 0, 0, 0) 70%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Subtle copper/cyan corner glow during circuit pulse */
+    #cornerGlow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0) 35%, rgba(212, 175, 55, 0.08) 72%, rgba(56, 189, 248, 0.16) 100%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Crisp 2-3px micro screen shake on impact and climax lock */
+    .micro-shake {
+      animation: impactShake 0.28s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    @keyframes impactShake {
+      0%   { transform: translate3d(0, 0, 0); }
+      16%  { transform: translate3d(-2.5px, 2px, 0); }
+      34%  { transform: translate3d(2.5px, -2px, 0); }
+      52%  { transform: translate3d(-1.5px, 1.5px, 0); }
+      72%  { transform: translate3d(1px, -1px, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+
+    /* Under-chip canvas: motherboard micro-traces, circuit pulses & dust shockwave */
+    #underCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* Over-chip canvas: additive needle sparks, arc flashes & billowing smoke */
+    #overCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    /* Recessed matte-black silicon PCB socket (pure 2D, zero preserve-3d) */
+    #socket {
+      position: relative;
+      width: min(76vw, 326px);
+      height: min(76vw, 326px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 18px;
+      background: radial-gradient(circle at 50% 50%, #0b0c0e 0%, #050507 72%, #010102 100%);
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+        inset 0 18px 36px rgba(0, 0, 0, 0.96),
+        0 0 0 1px rgba(20, 20, 24, 0.95);
+      z-index: 6;
+    }
+
+    /* 32 tapered metallic micro-leads & solder pads per side */
+    #pcbSvg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 7;
+    }
+
+    /* Pure 2D dynamic drop shadow directly underneath the chip */
+    #chipShadow {
+      position: absolute;
+      width: 72%;
+      height: 72%;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.98);
+      filter: blur(28px);
+      transform: translate3d(0, 28px, 0) scale(1.14);
+      opacity: 0.94;
+      pointer-events: none;
+      z-index: 8;
+      will-change: transform, filter, opacity;
+    }
+
+    /* Stationary elevated Snapdragon 8 Gen 5 processor wrapper (pure 2D scale only) */
+    #chipWrapper {
+      position: relative;
+      width: 73.5%;
+      height: 73.5%;
+      cursor: pointer;
+      transform: scale(1.12);
+      z-index: 12;
+      will-change: transform;
+    }
+
+    /* Metallic gold chamfered chip body */
+    #chipBody {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      background:
+        repeating-linear-gradient(
+          92deg,
+          rgba(255, 255, 255, 0.025) 0px,
+          rgba(255, 255, 255, 0.025) 1px,
+          transparent 1px,
+          transparent 3px
+        ),
+        linear-gradient(
+          135deg,
+          #fbecc3 0%,
+          #e2c474 18%,
+          #b18936 42%,
+          #f3de98 66%,
+          #9b762a 88%,
+          #ebd080 100%
+        );
+      border: 1.5px solid rgba(255, 246, 206, 0.78);
+      box-shadow:
+        inset 0 2px 2px rgba(255, 253, 240, 0.92),
+        inset 0 -3px 4px rgba(52, 35, 6, 0.88),
+        inset 2px 0 2.5px rgba(255, 246, 204, 0.62),
+        inset -2px 0 3px rgba(48, 32, 5, 0.84),
+        0 4px 0 #70531c,
+        0 7px 0 #3a290b;
+      transition: box-shadow 0.45s ease;
+    }
+
+    #chipBody.seated {
+      box-shadow:
+        inset 0 3px 10px rgba(0, 0, 0, 0.56),
+        inset 0 1px 1.5px rgba(255, 248, 210, 0.46),
+        inset 0 -1.5px 2.5px rgba(40, 26, 4, 0.92);
+    }
+
+    /* Warm light reflection overlay on chip edges during welding & climax */
+    #chipGlowOverlay {
+      position: absolute;
+      inset: 0;
+      border-radius: 9px;
+      box-shadow:
+        inset 0 0 28px rgba(255, 208, 108, 0.95),
+        inset 0 0 8px rgba(255, 255, 255, 0.96);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Minimalist bottom caption (ONLY shown after locking) */
+    #enabledCaption {
+      position: fixed;
+      bottom: max(30px, env(safe-area-inset-bottom, 30px));
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 30;
+      white-space: nowrap;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(245, 232, 196, 0.88);
+      text-shadow: 0 0 16px rgba(212, 175, 55, 0.45), 0 0 32px rgba(255, 210, 120, 0.2);
+    }
+
+    #enabledCaption.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Startup One-Time Permission Modal (pure black, shown before app starts) */
+    #startupModal {
+      position: fixed;
+      inset: 0;
+      background: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 1;
+      transition: opacity 0.45s ease;
+      z-index: 60;
+    }
+
+    #startupModal.hidden-modal {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #startupCard {
+      width: 100%;
+      max-width: 340px;
+      background: #070709;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 28px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.95);
+    }
+  </style>
+</head>
+<body>
+  <!-- Pure-black startup permission modal (appears ONLY before the app begins) -->
+  <div id="startupModal" role="dialog" aria-modal="true" aria-labelledby="startupTitle">
+    <div id="startupCard">
+      <div class="w-12 h-12 mx-auto mb-4 rounded-2xl bg-amber-400/10 border border-amber-300/25 flex items-center justify-center text-amber-300">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="4" width="16" height="16" rx="2" />
+          <rect x="9" y="9" width="6" height="6" />
+          <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" />
+        </svg>
+      </div>
+      <h1 id="startupTitle" class="text-base font-semibold text-white tracking-tight">
+        Grant Optimization Access
+      </h1>
+      <p class="mt-2 text-xs text-zinc-400 leading-relaxed">
+        Allow one-time system optimization access before initialization. No permission prompts will appear during installation.
+      </p>
+      <button id="allowBtn" type="button"
+        class="mt-6 w-full py-3 px-6 rounded-full bg-white text-black text-xs font-semibold tracking-wide hover:bg-zinc-200 active:scale-95 transition">
+        Allow &amp; Continue
+      </button>
+    </div>
+  </div>
+
+  <!-- Pure Black Hardware Installation Stage -->
+  <div id="stage">
+    <div id="ambientFlash"></div>
+    <div id="cornerGlow"></div>
+
+    <!-- Under-Chip Canvas: Traces, Pulses & 360° Dust Shockwave -->
+    <canvas id="underCanvas"></canvas>
+
+    <!-- Recessed PCB Socket & Stationary Flat Crisp Gold Chip -->
+    <div id="socket">
+      <svg id="pcbSvg" viewBox="0 0 320 320" aria-hidden="true"></svg>
+      <div id="chipShadow"></div>
+
+      <div id="chipWrapper" role="button" tabindex="0" aria-label="Snapdragon 8 Gen 5">
+        <div id="chipBody">
+          <svg viewBox="0 0 220 220" width="100%" height="100%" style="display:block;" aria-hidden="true">
+            <defs>
+              <linearGradient id="logoRed" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#d82020" />
+                <stop offset="48%" stop-color="#920c0c" />
+                <stop offset="100%" stop-color="#580404" />
+              </linearGradient>
+              <linearGradient id="goldBevel" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fff8d8" stop-opacity="0.95" />
+                <stop offset="100%" stop-color="#6b4e16" stop-opacity="0.72" />
+              </linearGradient>
+              <filter id="laserEtch" x="-10%" y="-10%" width="120%" height="120%">
+                <feDropShadow dx="0.6" dy="0.8" stdDeviation="0.4" flood-color="#fff6d0" flood-opacity="0.56" />
+                <feDropShadow dx="-0.5" dy="-0.5" stdDeviation="0.3" flood-color="#3b2705" flood-opacity="0.52" />
+              </filter>
+            </defs>
+
+            <!-- Inner chamfered bevel border -->
+            <rect x="6" y="6" width="208" height="208" rx="6" fill="none" stroke="url(#goldBevel)" stroke-width="1.2" opacity="0.76" />
+
+            <!-- Crisp Snapdragon Wordmark -->
+            <text x="110" y="54" text-anchor="middle" fill="url(#logoRed)" filter="url(#laserEtch)"
+              font-family="Inter, sans-serif" font-weight="700" font-size="25" letter-spacing="-0.6">
+              Snapdragon
+            </text>
+
+            <!-- Iconic Flame / S Emblem + Gen 5 -->
+            <g transform="translate(88, 72)" filter="url(#laserEtch)">
+              <path d="M58 6
+                       C42 14, 29 28, 30 46
+                       C31 61, 46 67, 56 76
+                       C65 85, 63 102, 48 112
+                       C34 121, 14 118, 4 108
+                       C14 129, 38 142, 65 139
+                       C96 135, 118 110, 115 80
+                       C113 60, 96 47, 79 39
+                       C66 33, 58 24, 62 12
+                       C64 8, 66 5, 58 6 Z"
+                    fill="url(#logoRed)" />
+              <path d="M52 24
+                       C42 32, 40 46, 48 56
+                       C55 64, 71 70, 77 83
+                       C83 96, 76 113, 60 121
+                       C49 127, 36 126, 28 122
+                       C40 131, 61 131, 76 121
+                       C92 110, 97 89, 89 72
+                       C81 56, 61 50, 56 38
+                       C53 32, 54 27, 52 24 Z"
+                    fill="#d7b96b" opacity="0.92" />
+              <text x="99" y="106" text-anchor="middle" fill="#4f0808" opacity="0.92"
+                font-family="Inter, sans-serif" font-weight="700" font-size="13" letter-spacing="0.4"
+                transform="rotate(-90 99 106)">
+                Gen 5
+              </text>
+            </g>
+
+            <!-- Number 8 Emblem -->
+            <text x="48" y="182" text-anchor="middle" fill="url(#logoRed)" filter="url(#laserEtch)"
+              font-family="Inter, sans-serif" font-weight="600" font-size="60">
+              8
+            </text>
+          </svg>
+          <div id="chipGlowOverlay"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Over-Chip Canvas: Additive Sparks, Arc Flashes & Smoke -->
+    <canvas id="overCanvas"></canvas>
+
+    <!-- Minimalist Footer Caption (ONLY visible after lock) -->
+    <div id="enabledCaption">SNAPDRAGON 8 GEN 5 &bull; ENABLED</div>
+  </div>
+
+  <script>
+    /**
+     * DOM References
+     */
+    const startupModal = document.getElementById('startupModal');
+    const allowBtn = document.getElementById('allowBtn');
+    const stage = document.getElementById('stage');
+    const ambientFlash = document.getElementById('ambientFlash');
+    const cornerGlow = document.getElementById('cornerGlow');
+    const underCanvas = document.getElementById('underCanvas');
+    const uCtx = underCanvas.getContext('2d');
+    const overCanvas = document.getElementById('overCanvas');
+    const oCtx = overCanvas.getContext('2d');
+    const socket = document.getElementById('socket');
+    const pcbSvg = document.getElementById('pcbSvg');
+    const chipShadow = document.getElementById('chipShadow');
+    const chipWrapper = document.getElementById('chipWrapper');
+    const chipBody = document.getElementById('chipBody');
+    const chipGlowOverlay = document.getElementById('chipGlowOverlay');
+    const enabledCaption = document.getElementById('enabledCaption');
+
+    /**
+     * Procedural Web Audio API Sound Engine (No external audio files)
+     */
+    class SoundEngine {
+      constructor() {
+        this.ctx = null;
+      }
+
+      unlock() {
+        try {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+        } catch (err) {
+          console.warn('Audio unlock skipped:', err);
+        }
+      }
+
+      playHydraulicHiss(duration = 1.2) {
+        this.unlock();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const len = Math.floor(this.ctx.sampleRate * duration);
+        const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+
+        const src = this.ctx.createBufferSource();
+        src.buffer = buf;
+
+        const bp = this.ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(1500, now);
+        bp.frequency.exponentialRampToValueAtTime(320, now + duration);
+        bp.Q.value = 1.9;
+
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.075, now + 0.14);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        src.connect(bp).connect(gain).connect(this.ctx.destination);
+        src.start(now);
+        src.stop(now + duration + 0.02);
+      }
+
+      playImpactThud() {
+        this.unlock();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+
+        const sub = this.ctx.createOscillator();
+        const subGain = this.ctx.createGain();
+        sub.type = 'sine';
+        sub.frequency.setValueAtTime(118, now);
+        sub.frequency.exponentialRampToValueAtTime(40, now + 0.36);
+        subGain.gain.setValueAtTime(0.95, now);
+        subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.56);
+        sub.connect(subGain).connect(this.ctx.destination);
+        sub.start(now);
+        sub.stop(now + 0.58);
+
+        const dur = 0.45;
+        const len = Math.floor(this.ctx.sampleRate * dur);
+        const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+        const nSrc = this.ctx.createBufferSource();
+        nSrc.buffer = buf;
+
+        const lp = this.ctx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(920, now);
+        lp.frequency.exponentialRampToValueAtTime(180, now + dur);
+
+        const nGain = this.ctx.createGain();
+        nGain.gain.setValueAtTime(0.24, now);
+        nGain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+        nSrc.connect(lp).connect(nGain).connect(this.ctx.destination);
+        nSrc.start(now);
+        nSrc.stop(now + dur + 0.02);
+      }
+
+      playWeldSizzle() {
+        this.unlock();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const dur = 0.09 + Math.random() * 0.11;
+        const len = Math.floor(this.ctx.sampleRate * dur);
+        const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) {
+          const spike = Math.random() > 0.8 ? 2.5 : 0.25;
+          data[i] = (Math.random() * 2 - 1) * spike;
+        }
+        const nSrc = this.ctx.createBufferSource();
+        nSrc.buffer = buf;
+
+        const bp = this.ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(2400 + Math.random() * 1400, now);
+        bp.Q.value = 1.3;
+
+        const nGain = this.ctx.createGain();
+        nGain.gain.setValueAtTime(0.12, now);
+        nGain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+        nSrc.connect(bp).connect(nGain).connect(this.ctx.destination);
+        nSrc.start(now);
+        nSrc.stop(now + dur + 0.02);
+      }
+
+      playFinalLockBlast() {
+        this.unlock();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+
+        const clunk = this.ctx.createOscillator();
+        const clunkGain = this.ctx.createGain();
+        clunk.type = 'triangle';
+        clunk.frequency.setValueAtTime(220, now);
+        clunk.frequency.exponentialRampToValueAtTime(42, now + 0.24);
+        clunkGain.gain.setValueAtTime(0.68, now);
+        clunkGain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+        clunk.connect(clunkGain).connect(this.ctx.destination);
+        clunk.start(now);
+        clunk.stop(now + 0.38);
+
+        const dur = 1.65;
+        const len = Math.floor(this.ctx.sampleRate * dur);
+        const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+        const nSrc = this.ctx.createBufferSource();
+        nSrc.buffer = buf;
+
+        const bp = this.ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(1600, now);
+        bp.frequency.exponentialRampToValueAtTime(220, now + dur);
+        bp.Q.value = 0.7;
+
+        const nGain = this.ctx.createGain();
+        nGain.gain.setValueAtTime(0.36, now);
+        nGain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+        nSrc.connect(bp).connect(nGain).connect(this.ctx.destination);
+        nSrc.start(now);
+        nSrc.stop(now + dur + 0.04);
+
+        const hum = this.ctx.createOscillator();
+        const humGain = this.ctx.createGain();
+        hum.type = 'sine';
+        hum.frequency.setValueAtTime(110, now + 0.12);
+        hum.frequency.exponentialRampToValueAtTime(440, now + 0.85);
+        hum.frequency.exponentialRampToValueAtTime(160, now + 2.2);
+        humGain.gain.setValueAtTime(0.001, now + 0.12);
+        humGain.gain.linearRampToValueAtTime(0.08, now + 0.4);
+        humGain.gain.exponentialRampToValueAtTime(0.001, now + 2.3);
+        hum.connect(humGain).connect(this.ctx.destination);
+        hum.start(now + 0.12);
+        hum.stop(now + 2.35);
+      }
+
+      playMagneticLift() {
+        this.unlock();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(180, now);
+        osc.frequency.exponentialRampToValueAtTime(420, now + 0.45);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.08, now + 0.1);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+        osc.connect(gain).connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.5);
+      }
+    }
+
+    const sound = new SoundEngine();
+
+    /**
+     * Build 32 tapered metallic micro-leads & solder pads per side (128 total)
+     */
+    const PINS_PER_SIDE = 32;
+    let pinPads = [];
+
+    function buildPrecisionPins() {
+      const start = 50;
+      const end = 270;
+      const step = (end - start) / (PINS_PER_SIDE - 1);
+      pinPads = [];
+
+      let markup = `
+        <defs>
+          <linearGradient id="leadH" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#4b5563" />
+            <stop offset="32%" stop-color="#eef2f6" />
+            <stop offset="62%" stop-color="#d4af37" />
+            <stop offset="100%" stop-color="#374151" />
+          </linearGradient>
+          <linearGradient id="leadV" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#4b5563" />
+            <stop offset="32%" stop-color="#eef2f6" />
+            <stop offset="62%" stop-color="#d4af37" />
+            <stop offset="100%" stop-color="#374151" />
+          </linearGradient>
+        </defs>`;
+
+      let pads = '';
+      let leads = '';
+
+      for (let i = 0; i < PINS_PER_SIDE; i++) {
+        const p = start + i * step;
+        // Top
+        pads += `<rect id="pad-t-${i}" x="${p - 1.5}" y="14" width="3" height="22" rx="0.9" fill="#231e14" stroke="#4a3e24" stroke-width="0.35" />`;
+        leads += `<polygon points="${p - 0.85},19 ${p + 0.85},19 ${p + 1.2},44 ${p - 1.2},44" fill="url(#leadV)" />`;
+        // Bottom
+        pads += `<rect id="pad-b-${i}" x="${p - 1.5}" y="284" width="3" height="22" rx="0.9" fill="#231e14" stroke="#4a3e24" stroke-width="0.35" />`;
+        leads += `<polygon points="${p - 0.85},301 ${p + 0.85},301 ${p + 1.2},276 ${p - 1.2},276" fill="url(#leadV)" />`;
+        // Left
+        pads += `<rect id="pad-l-${i}" x="14" y="${p - 1.5}" width="22" height="3" rx="0.9" fill="#231e14" stroke="#4a3e24" stroke-width="0.35" />`;
+        leads += `<polygon points="19,${p - 0.85} 19,${p + 0.85} 44,${p + 1.2} 44,${p - 1.2}" fill="url(#leadH)" />`;
+        // Right
+        pads += `<rect id="pad-r-${i}" x="284" y="${p - 1.5}" width="22" height="3" rx="0.9" fill="#231e14" stroke="#4a3e24" stroke-width="0.35" />`;
+        leads += `<polygon points="301,${p - 0.85} 301,${p + 0.85} 276,${p + 1.2} 276,${p - 1.2}" fill="url(#leadH)" />`;
+      }
+
+      pcbSvg.innerHTML = markup + pads + leads;
+
+      for (let i = 0; i < PINS_PER_SIDE; i++) {
+        ['t', 'b', 'l', 'r'].forEach((side) => {
+          const el = document.getElementById(`pad-${side}-${i}`);
+          if (el) pinPads.push(el);
+        });
+      }
+    }
+
+    /**
+     * Build radiating motherboard micro-circuit traces
+     */
+    let traces = [];
+    function buildTraces() {
+      traces = [];
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight / 2;
+      const rect = socket.getBoundingClientRect();
+      const half = Math.max(rect.width, 240) / 2;
+      const maxLen = Math.hypot(cx, cy) * 0.98;
+
+      const perSide = 12;
+      for (let side = 0; side < 4; side++) {
+        for (let i = 0; i < perSide; i++) {
+          const t = (i / (perSide - 1) - 0.5) * 2;
+          const offset = t * (half * 0.82);
+          const bendDist = 48 + Math.random() * 68;
+          const totalLen = half + 160 + Math.random() * (maxLen - half - 140);
+          const lateral = t * (46 + Math.random() * 92);
+
+          let pts = [];
+          if (side === 0) {
+            pts = [
+              { x: cx + offset, y: cy - half + 2 },
+              { x: cx + offset, y: cy - half - bendDist },
+              { x: cx + offset + lateral, y: cy - half - bendDist - Math.abs(lateral) * 0.78 },
+              { x: cx + offset + lateral, y: cy - totalLen }
+            ];
+          } else if (side === 1) {
+            pts = [
+              { x: cx + half - 2, y: cy + offset },
+              { x: cx + half + bendDist, y: cy + offset },
+              { x: cx + half + bendDist + Math.abs(lateral) * 0.78, y: cy + offset + lateral },
+              { x: cx + totalLen, y: cy + offset + lateral }
+            ];
+          } else if (side === 2) {
+            pts = [
+              { x: cx + offset, y: cy + half - 2 },
+              { x: cx + offset, y: cy + half + bendDist },
+              { x: cx + offset + lateral, y: cy + half + bendDist + Math.abs(lateral) * 0.78 },
+              { x: cx + offset + lateral, y: cy + totalLen }
+            ];
+          } else {
+            pts = [
+              { x: cx - half + 2, y: cy + offset },
+              { x: cx - half - bendDist, y: cy + offset },
+              { x: cx - half - bendDist - Math.abs(lateral) * 0.78, y: cy + offset + lateral },
+              { x: cx - totalLen, y: cy + offset + lateral }
+            ];
+          }
+          traces.push({ pts, delay: Math.random() * 0.1, speed: 0.75 + Math.random() * 0.38 });
+        }
+      }
+    }
+
+    /**
+     * State Machine: 'idle' -> 'dropping' (1.2s) -> 'hitstop' (80ms) -> 'welding' (3.5s) -> 'locked' -> 'lifting'
+     */
+    let appReady = false;
+    let state = 'idle';
+    let stateStart = 0;
+    let lastTime = 0;
+    let lastTapTime = 0;
+    let weldSoundCooldown = 0;
+    let ambientTimer = 0;
+    let captionShown = false;
+
+    // Particle pools
+    let sparks = [];
+    let activeArcs = [];
+    let shockRings = [];
+    let smokePuffs = [];
+    let heatPads = new Map();
+
+    // Global intensities
+    let flashIntensity = 0;
+    let cornerIntensity = 0;
+    let chipGlow = 0;
+    let pulseProgress = -1;
+    let globalHeat = 0;
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      [underCanvas, overCanvas].forEach((c) => {
+        c.width = Math.floor(w * dpr);
+        c.height = Math.floor(h * dpr);
+        c.style.width = `${w}px`;
+        c.style.height = `${h}px`;
+      });
+      uCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      oCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      buildTraces();
+    }
+
+    function easeInOutHydraulic(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function easeOutCubic(t) {
+      return 1 - Math.pow(1 - t, 3);
+    }
+
+    function triggerShake() {
+      stage.classList.remove('micro-shake');
+      void stage.offsetWidth;
+      stage.classList.add('micro-shake');
+    }
+
+    /**
+     * Stage 2: 360° stone-drop radial dust/smoke shockwave
+     */
+    function triggerImpactDustShockwave() {
+      const rect = socket.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const half = rect.width * 0.37;
+
+      shockRings.push({
+        x: cx, y: cy,
+        r: rect.width * 0.35,
+        maxR: Math.max(window.innerWidth, window.innerHeight) * 0.52,
+        life: 0.72, maxLife: 0.72,
+        alpha: 0.44, lineWidth: 16
+      });
+      shockRings.push({
+        x: cx, y: cy,
+        r: rect.width * 0.34,
+        maxR: Math.max(window.innerWidth, window.innerHeight) * 0.4,
+        life: 0.55, maxLife: 0.55,
+        alpha: 0.3, lineWidth: 6
+      });
+
+      for (let i = 0; i < 44; i++) {
+        const angle = (i / 44) * Math.PI * 2 + (Math.random() - 0.5) * 0.14;
+        const speed = 135 + Math.random() * 195;
+        const life = 0.88 + Math.random() * 0.75;
+        smokePuffs.push({
+          x: cx + Math.cos(angle) * half * 0.96,
+          y: cy + Math.sin(angle) * half * 0.96,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          radius: 14 + Math.random() * 18,
+          maxRadius: 74 + Math.random() * 58,
+          life, maxLife: life,
+          alpha: 0.28 + Math.random() * 0.14,
+          drag: 0.92,
+          tone: 'dust'
+        });
+      }
+
+      flashIntensity = Math.max(flashIntensity, 0.32);
+      chipGlow = Math.max(chipGlow, 0.55);
+      triggerShake();
+    }
+
+    /**
+     * Stage 3: Random micro-welding arc on any of the 4 sides
+     */
+    function spawnRandomWeldArc() {
+      const rect = socket.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const half = rect.width * 0.37;
+
+      const sideIdx = Math.floor(Math.random() * 4);
+      const pinIdx = Math.floor(Math.random() * PINS_PER_SIDE);
+      const t = (pinIdx / (PINS_PER_SIDE - 1) - 0.5) * 2;
+      const offset = t * half * 0.92;
+
+      let x = cx, y = cy, nx = 0, ny = 0;
+      if (sideIdx === 0) { x = cx + offset; y = cy - half; nx = 0; ny = -1; }
+      else if (sideIdx === 1) { x = cx + half; y = cy + offset; nx = 1; ny = 0; }
+      else if (sideIdx === 2) { x = cx + offset; y = cy + half; nx = 0; ny = 1; }
+      else { x = cx - half; y = cy + offset; nx = -1; ny = 0; }
+
+      const sideKey = ['t', 'r', 'b', 'l'][sideIdx];
+      const padEl = document.getElementById(`pad-${sideKey}-${pinIdx}`);
+      if (padEl) heatPads.set(padEl, 1.0);
+
+      activeArcs.push({
+        x, y,
+        life: 0.08 + Math.random() * 0.08,
+        maxLife: 0.16,
+        radius: 10 + Math.random() * 14
+      });
+
+      const count = 6 + Math.floor(Math.random() * 7);
+      for (let i = 0; i < count; i++) {
+        const spread = (Math.random() - 0.5) * 1.45;
+        const angle = Math.atan2(ny, nx) + spread;
+        const speed = 170 + Math.random() * 420;
+        const life = 0.24 + Math.random() * 0.44;
+        const roll = Math.random();
+        sparks.push({
+          x, y, px: x, py: y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life, maxLife: life,
+          width: 0.9 + Math.random() * 1.35,
+          color: roll < 0.22 ? '#d8f6ff' : (roll < 0.62 ? '#fff4cc' : '#ff9f2e')
+        });
+      }
+
+      const sLife = 1.1 + Math.random() * 0.9;
+      smokePuffs.push({
+        x, y,
+        vx: nx * (20 + Math.random() * 34) + (Math.random() - 0.5) * 20,
+        vy: ny * (16 + Math.random() * 24) - 24 - Math.random() * 24,
+        radius: 12 + Math.random() * 14,
+        maxRadius: 56 + Math.random() * 42,
+        life: sLife, maxLife: sLife,
+        alpha: 0.18 + Math.random() * 0.12,
+        drag: 0.955,
+        tone: 'smoke'
+      });
+
+      flashIntensity = Math.max(flashIntensity, 0.24 + Math.random() * 0.16);
+      chipGlow = Math.max(chipGlow, 0.45 + Math.random() * 0.25);
+    }
+
+    /**
+     * Stage 4: Massive climax spark burst + dense full-screen smoke veil
+     */
+    function triggerFinalClimaxBlast() {
+      const rect = socket.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const half = rect.width * 0.37;
+      const maxDim = Math.max(window.innerWidth, window.innerHeight);
+
+      for (let side = 0; side < 4; side++) {
+        for (let i = 0; i < 56; i++) {
+          const offset = (Math.random() - 0.5) * half * 1.94;
+          let x = cx, y = cy, nx = 0, ny = 0;
+          if (side === 0) { x = cx + offset; y = cy - half; nx = 0; ny = -1; }
+          else if (side === 1) { x = cx + half; y = cy + offset; nx = 1; ny = 0; }
+          else if (side === 2) { x = cx + offset; y = cy + half; nx = 0; ny = 1; }
+          else { x = cx - half; y = cy + offset; nx = -1; ny = 0; }
+
+          const spread = (Math.random() - 0.5) * 1.35;
+          const angle = Math.atan2(ny, nx) + spread;
+          const speed = 260 + Math.random() * 680;
+          const life = 0.42 + Math.random() * 0.72;
+          const roll = Math.random();
+          sparks.push({
+            x, y, px: x, py: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life, maxLife: life,
+            width: 1.1 + Math.random() * 1.75,
+            color: roll < 0.25 ? '#e0f8ff' : (roll < 0.65 ? '#fff6d4' : '#ff9a24')
+          });
+        }
+      }
+
+      for (let i = 0; i < 52; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const dist = Math.random() * half * 0.9;
+        const speed = 90 + Math.random() * 290;
+        const life = 2.6 + Math.random() * 1.1;
+        smokePuffs.push({
+          x: cx + Math.cos(angle) * dist,
+          y: cy + Math.sin(angle) * dist,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 18,
+          radius: 44 + Math.random() * 50,
+          maxRadius: maxDim * (0.3 + Math.random() * 0.24),
+          life, maxLife: life,
+          alpha: 0.46 + Math.random() * 0.24,
+          drag: 0.935,
+          tone: 'steam'
+        });
+      }
+
+      globalHeat = 1.0;
+      pulseProgress = 0.0;
+      flashIntensity = 0.92;
+      chipGlow = 1.0;
+      cornerIntensity = 1.0;
+      triggerShake();
+    }
+
+    /**
+     * Stage 5: Clearly visible continuous ambient smoke & fine micro-sparks from ALL 4 sides while locked
+     */
+    function emitLockedAmbient() {
+      const rect = socket.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const half = rect.width * 0.37;
+
+      // Spawn a visible smoke wisp from two opposite sides each tick for balanced, rich realism
+      const startSide = Math.floor(Math.random() * 4);
+      [startSide, (startSide + 2) % 4].forEach((sideIdx) => {
+        const offset = (Math.random() - 0.5) * half * 1.85;
+        let x = cx, y = cy, nx = 0, ny = 0;
+        if (sideIdx === 0) { x = cx + offset; y = cy - half; nx = 0; ny = -1; }
+        else if (sideIdx === 1) { x = cx + half; y = cy + offset; nx = 1; ny = 0; }
+        else if (sideIdx === 2) { x = cx + offset; y = cy + half; nx = 0; ny = 1; }
+        else { x = cx - half; y = cy + offset; nx = -1; ny = 0; }
+
+        const sLife = 1.6 + Math.random() * 1.3;
+        smokePuffs.push({
+          x, y,
+          vx: nx * (18 + Math.random() * 26) + (Math.random() - 0.5) * 14,
+          vy: ny * (14 + Math.random() * 20) - 18 - Math.random() * 18,
+          radius: 14 + Math.random() * 16,
+          maxRadius: 58 + Math.random() * 44,
+          life: sLife, maxLife: sLife,
+          alpha: 0.22 + Math.random() * 0.14,
+          drag: 0.955,
+          tone: 'smoke'
+        });
+
+        // Visible fine micro-sparks radiating outward
+        if (Math.random() < 0.65) {
+          const sparkCount = 1 + (Math.random() < 0.45 ? 1 : 0);
+          for (let k = 0; k < sparkCount; k++) {
+            const spread = (Math.random() - 0.5) * 1.25;
+            const angle = Math.atan2(ny, nx) + spread;
+            const speed = 130 + Math.random() * 240;
+            const life = 0.26 + Math.random() * 0.36;
+            const roll = Math.random();
+            sparks.push({
+              x, y, px: x, py: y,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed,
+              life, maxLife: life,
+              width: 0.9 + Math.random() * 1.15,
+              color: roll < 0.25 ? '#dff7ff' : (roll < 0.65 ? '#fff4cc' : '#ffaa33')
+            });
+          }
+        }
+      });
+    }
+
+    /**
+     * Thermal cooling on PCB solder pads
+     */
+    function updatePinHeat(dt) {
+      if (heatPads.size > 0) {
+        for (const [pad, val] of heatPads.entries()) {
+          const next = val - dt * 0.65;
+          if (next <= 0) {
+            pad.setAttribute('fill', '#d4dbe4');
+            pad.setAttribute('stroke', '#d4af37');
+            heatPads.delete(pad);
+          } else {
+            heatPads.set(pad, next);
+            if (next > 0.7) {
+              pad.setAttribute('fill', '#fff5d4');
+              pad.setAttribute('stroke', '#ffaa22');
+            } else if (next > 0.35) {
+              pad.setAttribute('fill', '#ff9824');
+              pad.setAttribute('stroke', '#ff5500');
+            } else {
+              pad.setAttribute('fill', '#c9a13b');
+              pad.setAttribute('stroke', '#8f691e');
+            }
+          }
+        }
+      }
+
+      if (globalHeat > 0) {
+        globalHeat = Math.max(0, globalHeat - dt * 0.42);
+        let fill = '#d4dbe4';
+        let stroke = '#d4af37';
+        if (globalHeat > 0.72) {
+          fill = '#fff6d8';
+          stroke = '#ffaa22';
+        } else if (globalHeat > 0.38) {
+          fill = '#ff9824';
+          stroke = '#ff5500';
+        } else if (globalHeat > 0.08) {
+          fill = '#c9a13b';
+          stroke = '#8f691e';
+        }
+        for (const pad of pinPads) {
+          pad.setAttribute('fill', fill);
+          pad.setAttribute('stroke', stroke);
+        }
+      }
+    }
+
+    /**
+     * Render motherboard micro-circuit traces & energy pulses
+     */
+    function renderTraces() {
+      for (const tr of traces) {
+        const pts = tr.pts;
+        uCtx.beginPath();
+        uCtx.moveTo(pts[0].x, pts[0].y);
+        for (let i = 1; i < pts.length; i++) uCtx.lineTo(pts[i].x, pts[i].y);
+        uCtx.strokeStyle = 'rgba(180, 140, 56, 0.14)';
+        uCtx.lineWidth = 1;
+        uCtx.stroke();
+
+        if (pulseProgress >= 0 && pulseProgress <= 1.75) {
+          const p = (pulseProgress - tr.delay) * tr.speed;
+          if (p > 0 && p < 1.2) {
+            const totalSeg = pts.length - 1;
+            const headPos = Math.min(1, p) * totalSeg;
+            const tailPos = Math.max(0, p - 0.28) * totalSeg;
+
+            const samplePoint = (val) => {
+              const idx = Math.min(totalSeg - 1, Math.floor(val));
+              const f = val - idx;
+              return {
+                x: pts[idx].x + (pts[idx + 1].x - pts[idx].x) * f,
+                y: pts[idx].y + (pts[idx + 1].y - pts[idx].y) * f
+              };
+            };
+
+            const a = samplePoint(tailPos);
+            const b = samplePoint(headPos);
+            const grad = uCtx.createLinearGradient(a.x, a.y, b.x, b.y);
+            grad.addColorStop(0, 'rgba(212, 175, 55, 0)');
+            grad.addColorStop(0.6, 'rgba(255, 214, 96, 0.78)');
+            grad.addColorStop(1, 'rgba(130, 232, 255, 1)');
+
+            uCtx.save();
+            uCtx.globalCompositeOperation = 'lighter';
+            uCtx.beginPath();
+            uCtx.moveTo(a.x, a.y);
+            uCtx.lineTo(b.x, b.y);
+            uCtx.strokeStyle = grad;
+            uCtx.lineWidth = 2.2;
+            uCtx.stroke();
+            uCtx.restore();
+          }
+        }
+      }
+    }
+
+    /**
+     * Master Animation Loop
+     */
+    function animate(now) {
+      const dt = Math.min((now - lastTime) / 1000, 0.033);
+      lastTime = now;
+
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      uCtx.clearRect(0, 0, w, h);
+      oCtx.clearRect(0, 0, w, h);
+
+      let scale = 1.12;
+      let shadowY = 28;
+      let shadowBlur = 28;
+      let shadowScale = 1.14;
+      let shadowAlpha = 0.94;
+
+      if (state === 'idle') {
+        scale = 1.12;
+        shadowY = 28;
+        shadowBlur = 28;
+        shadowScale = 1.14;
+        shadowAlpha = 0.94;
+      } else if (state === 'dropping') {
+        const t = Math.min(1, (now - stateStart) / 1200);
+        const e = easeInOutHydraulic(t);
+        scale = 1.12 - e * 0.12;
+        shadowY = 28 * (1 - e);
+        shadowBlur = 28 * (1 - e * 0.88);
+        shadowScale = 1.14 - e * 0.16;
+        shadowAlpha = 0.94 + e * 0.06;
+
+        if (t >= 1) {
+          state = 'hitstop';
+          stateStart = now;
+          chipBody.classList.add('seated');
+          sound.playImpactThud();
+          if (navigator.vibrate) navigator.vibrate([18, 20, 48]);
+          triggerShake();
+        }
+      } else if (state === 'hitstop') {
+        scale = 1.0;
+        shadowY = 0;
+        shadowBlur = 3;
+        shadowScale = 0.98;
+        shadowAlpha = 1;
+
+        if (now - stateStart >= 80) {
+          state = 'welding';
+          stateStart = now;
+          weldSoundCooldown = 0;
+          triggerImpactDustShockwave();
+        }
+      } else if (state === 'welding') {
+        scale = 1.0;
+        shadowY = 0;
+        shadowBlur = 3;
+        shadowScale = 0.98;
+        shadowAlpha = 1;
+
+        const elapsed = (now - stateStart) / 1000;
+        weldSoundCooldown -= dt;
+
+        if (Math.random() < 0.56) spawnRandomWeldArc();
+        if (Math.random() < 0.34) spawnRandomWeldArc();
+
+        if (weldSoundCooldown <= 0) {
+          sound.playWeldSizzle();
+          if (navigator.vibrate) navigator.vibrate(12);
+          weldSoundCooldown = 0.11 + Math.random() * 0.13;
+        }
+
+        if (elapsed >= 3.5) {
+          state = 'locked';
+          stateStart = now;
+          ambientTimer = 0.08;
+          captionShown = false;
+          sound.playFinalLockBlast();
+          if (navigator.vibrate) navigator.vibrate([30, 35, 85]);
+          triggerFinalClimaxBlast();
+        }
+      } else if (state === 'locked') {
+        scale = 1.0;
+        shadowY = 0;
+        shadowBlur = 3;
+        shadowScale = 0.98;
+        shadowAlpha = 1;
+
+        const lockedElapsed = (now - stateStart) / 1000;
+        if (!captionShown && lockedElapsed >= 1.2) {
+          captionShown = true;
+          enabledCaption.classList.add('visible');
+        }
+
+        ambientTimer -= dt;
+        if (ambientTimer <= 0) {
+          emitLockedAmbient();
+          ambientTimer = 0.1 + Math.random() * 0.08;
+        }
+      } else if (state === 'lifting') {
+        const t = Math.min(1, (now - stateStart) / 650);
+        const e = easeOutCubic(t);
+        scale = 1.0 + e * 0.12;
+        shadowY = e * 28;
+        shadowBlur = 3 + e * 25;
+        shadowScale = 0.98 + e * 0.16;
+        shadowAlpha = 1 - e * 0.06;
+
+        if (t >= 1) {
+          state = 'idle';
+          chipBody.classList.remove('seated');
+        }
+      }
+
+      chipWrapper.style.transform = `scale(${scale})`;
+      chipShadow.style.transform = `translate3d(0, ${shadowY}px, 0) scale(${shadowScale})`;
+      chipShadow.style.filter = `blur(${shadowBlur}px)`;
+      chipShadow.style.opacity = shadowAlpha.toFixed(2);
+
+      if (flashIntensity > 0) {
+        flashIntensity = Math.max(0, flashIntensity - dt * 2.4);
+        ambientFlash.style.opacity = flashIntensity.toFixed(3);
+      }
+      if (cornerIntensity > 0) {
+        cornerIntensity = Math.max(0, cornerIntensity - dt * 0.68);
+        cornerGlow.style.opacity = (cornerIntensity * 0.9).toFixed(3);
+      }
+      if (chipGlow > 0) {
+        chipGlow = Math.max(0, chipGlow - dt * 2.1);
+        chipGlowOverlay.style.opacity = chipGlow.toFixed(3);
+      }
+
+      if (pulseProgress >= 0) {
+        pulseProgress += dt * 1.15;
+        if (pulseProgress > 1.85) pulseProgress = -1;
+      }
+
+      renderTraces();
+
+      // Dust shockwave rings
+      for (let i = shockRings.length - 1; i >= 0; i--) {
+        const ring = shockRings[i];
+        ring.life -= dt;
+        if (ring.life <= 0) {
+          shockRings.splice(i, 1);
+          continue;
+        }
+        const p = 1 - ring.life / ring.maxLife;
+        const r = ring.r + (ring.maxR - ring.r) * easeOutCubic(p);
+        const alpha = ring.alpha * (1 - p);
+
+        uCtx.save();
+        uCtx.beginPath();
+        uCtx.arc(ring.x, ring.y, r, 0, Math.PI * 2);
+        uCtx.strokeStyle = `rgba(218, 210, 196, ${alpha})`;
+        uCtx.lineWidth = Math.max(1, ring.lineWidth * (1 - p * 0.7));
+        uCtx.filter = 'blur(10px)';
+        uCtx.stroke();
+        uCtx.restore();
+      }
+
+      updatePinHeat(dt);
+
+      // Smoke / dust / steam plumes
+      for (let i = smokePuffs.length - 1; i >= 0; i--) {
+        const s = smokePuffs[i];
+        s.life -= dt;
+        if (s.life <= 0) {
+          smokePuffs.splice(i, 1);
+          continue;
+        }
+        const p = 1 - s.life / s.maxLife;
+        s.x += s.vx * dt;
+        s.y += s.vy * dt;
+        s.vx *= s.drag;
+        s.vy *= s.drag;
+        s.radius += (s.maxRadius - s.radius) * dt * (s.tone === 'steam' ? 1.8 : 2.3);
+
+        const fade = s.tone === 'steam'
+          ? Math.sin(Math.min(1, p * 2.2) * (Math.PI / 2)) * Math.pow(1 - p, 1.35)
+          : Math.sin(p * Math.PI) * (1 - p * 0.2);
+        const alpha = Math.max(0, s.alpha * fade);
+
+        const grad = oCtx.createRadialGradient(s.x, s.y, s.radius * 0.08, s.x, s.y, s.radius);
+        if (s.tone === 'steam') {
+          grad.addColorStop(0, `rgba(225, 228, 236, ${alpha})`);
+          grad.addColorStop(0.5, `rgba(148, 154, 168, ${alpha * 0.56})`);
+          grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        } else if (s.tone === 'dust') {
+          grad.addColorStop(0, `rgba(214, 202, 184, ${alpha})`);
+          grad.addColorStop(0.55, `rgba(128, 122, 112, ${alpha * 0.45})`);
+          grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        } else {
+          grad.addColorStop(0, `rgba(225, 220, 210, ${alpha})`);
+          grad.addColorStop(0.55, `rgba(130, 136, 148, ${alpha * 0.48})`);
+          grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        }
+
+        oCtx.fillStyle = grad;
+        oCtx.beginPath();
+        oCtx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+        oCtx.fill();
+      }
+
+      // Additive welding arc flashes
+      for (let i = activeArcs.length - 1; i >= 0; i--) {
+        const arc = activeArcs[i];
+        arc.life -= dt;
+        if (arc.life <= 0) {
+          activeArcs.splice(i, 1);
+          continue;
+        }
+        const alpha = Math.max(0, arc.life / arc.maxLife);
+        const grad = oCtx.createRadialGradient(arc.x, arc.y, 1, arc.x, arc.y, arc.radius);
+        grad.addColorStop(0, `rgba(255, 255, 255, ${alpha})`);
+        grad.addColorStop(0.35, `rgba(255, 224, 130, ${alpha * 0.9})`);
+        grad.addColorStop(0.7, `rgba(140, 222, 255, ${alpha * 0.45})`);
+        grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        oCtx.save();
+        oCtx.globalCompositeOperation = 'lighter';
+        oCtx.fillStyle = grad;
+        oCtx.beginPath();
+        oCtx.arc(arc.x, arc.y, arc.radius, 0, Math.PI * 2);
+        oCtx.fill();
+        oCtx.restore();
+      }
+
+      // Additive needle-like sparks with gravity & bounce
+      oCtx.save();
+      oCtx.globalCompositeOperation = 'lighter';
+      const gravity = 640;
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const sp = sparks[i];
+        sp.life -= dt;
+        if (sp.life <= 0) {
+          sparks.splice(i, 1);
+          continue;
+        }
+        sp.px = sp.x;
+        sp.py = sp.y;
+        sp.vy += gravity * dt;
+        sp.vx *= 0.975;
+        sp.vy *= 0.975;
+        sp.x += sp.vx * dt;
+        sp.y += sp.vy * dt;
+
+        if (sp.y > h - 3) {
+          sp.y = h - 3;
+          sp.vy *= -0.44;
+          sp.vx *= 0.72;
+        }
+
+        const alpha = Math.max(0, sp.life / sp.maxLife);
+        oCtx.strokeStyle = sp.color;
+        oCtx.globalAlpha = alpha;
+        oCtx.lineWidth = sp.width;
+        oCtx.lineCap = 'round';
+        oCtx.beginPath();
+        oCtx.moveTo(sp.px, sp.py);
+        oCtx.lineTo(sp.x, sp.y);
+        oCtx.stroke();
+      }
+      oCtx.restore();
+
+      requestAnimationFrame(animate);
+    }
+
+    /**
+     * Actions & Event Listeners
+     */
+    function triggerDrop() {
+      if (!appReady || state !== 'idle') return;
+      state = 'dropping';
+      stateStart = performance.now();
+      sound.playHydraulicHiss(1.2);
+    }
+
+    function triggerReset() {
+      if (!appReady || state !== 'locked') return;
+      state = 'lifting';
+      stateStart = performance.now();
+      captionShown = false;
+      enabledCaption.classList.remove('visible');
+      globalHeat = 0;
+      heatPads.clear();
+      activeArcs = [];
+      for (const pad of pinPads) {
+        pad.setAttribute('fill', '#231e14');
+        pad.setAttribute('stroke', '#4a3e24');
+      }
+      sound.playMagneticLift();
+    }
+
+    // One-time startup permission button
+    allowBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      appReady = true;
+      sound.unlock();
+      if (navigator.vibrate) navigator.vibrate(14);
+      startupModal.classList.add('hidden-modal');
+    });
+
+    // Single tap on chip to install, double-tap after lock to reset
+    chipWrapper.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!appReady) return;
+      if (state === 'idle') {
+        triggerDrop();
+      } else if (state === 'locked') {
+        const now = performance.now();
+        if (now - lastTapTime < 340) triggerReset();
+        lastTapTime = now;
+      }
+    });
+
+    // Double-tap anywhere on black background after lock to smoothly lift & reset
+    stage.addEventListener('click', () => {
+      if (!appReady || state !== 'locked') return;
+      const now = performance.now();
+      if (now - lastTapTime < 340) triggerReset();
+      lastTapTime = now;
+    });
+
+    window.addEventListener('resize', resize);
+    window.addEventListener('load', () => {
+      buildPrecisionPins();
+      resize();
+      lastTime = performance.now();
+      requestAnimationFrame(animate);
+    });
+  </script>
+</body>
+</html>
